@@ -9,9 +9,8 @@ import threading
 import webbrowser
 from pathlib import Path
 
-from werkzeug.serving import make_server
-
 from app import create_app
+from werkzeug.serving import make_server
 
 DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 5895
