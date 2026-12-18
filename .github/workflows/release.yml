@@ -1,0 +1,58 @@
+name: Release Windows x64
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-publish:
+    name: Build Portable DriveVault Suite & Publish Release
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - shell: pwsh
+        run: |
+          cargo test --manifest-path cli/Cargo.toml
+          cargo clippy --manifest-path cli/Cargo.toml --all-targets -- -D warnings
+          pip install -r gui/requirements.txt
+          python -m pytest gui/tests -v
+          node --check gui/static/app.js
+          python docs/check_docs.py
+      - shell: pwsh
+        run: .\scripts\build_release.ps1 -OutDir dist
+      - shell: pwsh
+        run: |
+          Compress-Archive -Path dist/DriveVault_Smart_Rescue/* -DestinationPath dist/DriveVault-Smart-Rescue-win64.zip -Force
+          $targets = @(
+            'dist/DriveVault-Smart-Rescue-win64.zip',
+            'dist/DriveVault_Smart_Rescue/cli/drivevault.exe',
+            'dist/DriveVault_Smart_Rescue/gui/DriveVault_GUI.exe'
+          )
+          $lines = foreach ($f in $targets) {
+            $h = (Get-FileHash $f -Algorithm SHA256).Hash.ToLowerInvariant()
+            "$h  $(Split-Path $f -Leaf)"
+          }
+          $lines | Set-Content dist/SHA256SUMS.txt -Encoding ASCII
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name == 'main' && 'latest' || github.ref_name }}
+          generate_release_notes: true
+          files: |
+            dist/DriveVault-Smart-Rescue-win64.zip
+            dist/DriveVault_Smart_Rescue/cli/drivevault.exe
+            dist/DriveVault_Smart_Rescue/gui/DriveVault_GUI.exe
+            dist/SHA256SUMS.txt

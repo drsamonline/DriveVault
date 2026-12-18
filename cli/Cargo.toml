@@ -1,0 +1,25 @@
+[package]
+name = "drivevault"
+version = "1.1.0"
+edition = "2021"
+description = "Universal offline Windows drive organizer, archive peeker, SHA-256 duplicate finder, bloat analyzer, and SMART disk health auditor"
+license = "MIT"
+
+[lib]
+name = "drivevault"
+path = "src/lib.rs"
+
+[[bin]]
+name = "drivevault"
+path = "src/main.rs"
+
+[[bin]]
+name = "DriveVault_GUI"
+path = "src/bin/drivevault_gui.rs"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = "symbols"
+panic = "abort"
