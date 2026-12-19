@@ -1,3 +1,9 @@
+
+<!-- visual:start -->
+<p align="center">
+  <img src="assets/readme/card.svg" alt="DriveVault: Offline-first, open source - no account, no telemetry." width="100%">
+</p>
+<!-- visual:end -->
 <div align="center">
 
 <h1>DriveVault Smart Rescue</h1>
