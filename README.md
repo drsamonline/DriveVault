@@ -1,7 +1,7 @@
 
 <!-- visual:start -->
 <p align="center">
-  <img src="assets/readme/card.svg" alt="DriveVault: Offline-first, open source - no account, no telemetry." width="100%">
+  <img src="assets/readme/card.svg" alt="DriveVault: Universal Offline Multi-Drive Organizer, Archive Peeker, SHA-256 Deduplicator &amp; Large Bloat Auditor Auto-discovers every fixed &amp; removable Windows volume (C:\ - Z:\), explains every file routing decision, peeks inside archives (.zip, .7z, .rar, .tar), finds exact SHA-256 duplicates &amp; large bloat files, and writes byte-verified reversible Undo Ledgers" width="100%">
 </p>
 <!-- visual:end -->
 <div align="center">
